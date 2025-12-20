@@ -1,0 +1,13 @@
+npm warn Unknown env config "python". This will stop working in the next major version of npm.
+
+> nextjs@0.1.0 dev
+> next dev
+
+   ▲ Next.js 16.0.7 (Turbopack)
+   - Local:         http://localhost:3000
+   - Network:       http://10.16.112.120:3000
+
+ ✓ Starting...
+ ✓ Ready in 1247ms
+ ○ Compiling / ...
+ GET / 200 in 3.6s (compile: 3.4s, render: 152ms)
