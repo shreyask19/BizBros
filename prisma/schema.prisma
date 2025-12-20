@@ -1,0 +1,23 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Submission {
+  id          String   @id @default(uuid())
+  userId      String   // In a real app, this would come from authentication
+  projectId   String
+  filePath    String   // Path or URL to the uploaded file
+  fileName    String   // Original file name
+  fileSize    Int      // File size in bytes
+  fileType    String   // MIME type
+  uploadTimestamp DateTime @default(now())
+  status      String   @default("uploaded") // "uploaded", "processing", "completed", "failed"
+  
+  @@index([userId, projectId])
+  @@index([uploadTimestamp])
+}
